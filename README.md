@@ -2,21 +2,31 @@
 
 Habilitar grabación interna **4K 10 bits 4:2:2** en la Sony α7R III (ILCE-7RM3, firmware 3.10), una cámara que nunca lo soportó oficialmente.
 
-> **Estado: prueba de concepto. No recomendado para grabar.** El stream sale con el perfil y la profundidad correctos, pero la imagen se degrada con artefactos. Detalle en [El problema](#el-problema-la-imagen-se-degrada).
+> **Estado: resultado negativo.** El stream sale con el perfil y la profundidad correctos, pero la imagen se degrada. No sirve para grabar. Ver [Veredicto final](#veredicto-final).
 
 
 Diciembre de 2026. Probado en un solo cuerpo físico.
 
 ---
 
+## Veredicto final
+
+**El 4K en 10 bits 4:2:2 no es viable en este cuerpo.** El stream sale con el perfil y la profundidad correctos, pero la imagen se degrada con artefactos visibles, también en la pantalla de la cámara. El encoder no tiene ancho de banda para sostener el formato a 4K.
+
+En 1080p el hardware sí lo aguanta, pero 1080p no era el objetivo, así que la línea se cierra.
+
+**Lo que sí quedó funcionando es la eliminación del límite de 29:50**, validada con 60,6 minutos continuos. Ese es el aporte práctico de este trabajo.
+
+Este repositorio se publica como **resultado negativo documentado** y como registro del método: dónde está la tabla, cómo se leyó, cómo se verificó y por qué falla.
+
 ## Qué se logró
 
-| Modo | De fábrica | Con el parche | Estado |
+| Modo | De fábrica | Con el parche | Veredicto |
 |---|---|---|---|
-| 4K 29.97p | High, 8 bits, 4:2:0 | **High 4:2:2, 10 bits** (`yuv422p10le`) | Verificado |
-| 4K 23.98p | High, 8 bits, 4:2:0 | **High 4:2:2, 10 bits** | Verificado |
-| 1080p 119.88p | High, 8 bits, 4:2:0 | — | **No viable**: el encoder se cuelga |
-| Límite de 29:50 | 29 min 50 s | 13 h 01 min | Verificado |
+| 4K 29.97p | High, 8 bits, 4:2:0 | High 4:2:2, 10 bits | **No viable: imagen degradada** |
+| 4K 23.98p | High, 8 bits, 4:2:0 | High 4:2:2, 10 bits | **No viable: imagen degradada** |
+| 1080p 119.88p | High, 8 bits, 4:2:0 | — | El encoder se cuelga |
+| Límite de 29:50 | 29 min 50 s | 13 h 01 min | **Funciona, validado con 60,6 min** |
 
 Evidencia del clip grabado:
 
