@@ -55,17 +55,23 @@ Y a nivel de datos: 1024 valores distintos de luma, rango 0–1023, bits bajos r
 
 ---
 
-## El problema: la imagen se degrada
+## El problema: la imagen se parte
 
-**Esto no es apto para producción.** En grabaciones largas la imagen muestra artefactos, y también se ven al reproducir en la propia cámara.
+**Esto no es apto para producción.** En 4K, la imagen sale partida en bandas horizontales donde el contenido aparece desplazado y repetido. Se ve también al reproducir en la propia cámara.
+
+La causa no es falta de bitrate: es un **desajuste de stride**. En 4:2:2 el plano de croma mide el doble por línea que en 4:2:0. El camino de 4K del encoder parece tener el paso de línea fijado en hardware para 4:2:0, así que al forzar 4:2:2 en el SPS el encoder lee el búfer con el paso equivocado y la imagen se peina en bandas.
+
+Por eso el proyecto de la A7 III funcionó en 1080p y aquí no en 4K: el camino de 1080p es más flexible; el de 4K se comporta como un bloque fijo que solo sabe 4:2:0.
+
+No se corrige con los seis bytes del perfil. Habría que cambiar el paso de línea del búfer, que vive en el front end y el camera core, y en el camino de 4K probablemente está cableado.
 
 Medición sobre un clip de 60,6 minutos (4K 23.98, 10 bits 4:2:2, ~96 Mbps, 44,4 GB):
 
 - El archivo decodifica **sin un solo error** de stream (`ffmpeg -v error -f null -`, exit 0).
-- Duración completa, 87 228 cuadros, índice correcto. Solo aparece un aviso de demuxeo al final, típico del último paquete.
-- Y sin embargo la imagen está degradada.
+- Duración completa, 87 228 cuadros, índice correcto.
+- Y sin embargo cada cuadro está partido.
 
-Conclusión: el encoder **produce** 4:2:2 de 10 bits, pero no lo hace bien. El perfil y la profundidad son correctos a nivel de sintaxis y el hardware no tiene el ancho de banda para sostener ese formato. Forzar la declaración no crea la capacidad.
+Que el stream sea sintácticamente válido y la imagen esté rota es exactamente lo esperable cuando el problema es de layout de memoria y no de sintaxis.
 
 Por eso este repositorio documenta un **resultado de ingeniería inversa**, no una mejora recomendada.
 
