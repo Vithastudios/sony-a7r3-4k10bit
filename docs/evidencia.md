@@ -2,6 +2,11 @@
 
 No se publican clips. Solo los datos que `ffprobe` devolvió sobre los archivos grabados.
 
+## Advertencia
+
+Las pruebas de stream salen bien. Las de imagen, no: en grabaciones largas se ven artefactos, también en la reproducción de la cámara. Ver la sección "El problema" del README.
+
+
 ## Antes del parche (referencia)
 
 | Archivo | Modo | Perfil | pix_fmt |
@@ -60,3 +65,19 @@ Los dos bits menos significativos no están muertos ni muestran patrón de peine
 | 1080p 119.88 | el encoder se cuelga al iniciar la grabación |
 | Open Gate | no se intentó |
 | 4K 50/60p | la cámara no tiene ese modo |
+
+## Grabación larga: el caso que descarta el parche
+
+Clip de 60,6 minutos, 4K 23.98, High 4:2:2, `yuv422p10le`, 44,4 GB, 87 228 cuadros.
+
+```
+ffmpeg -v error -i C0001.MP4 -f null -
+exit=0
+```
+
+Sin errores de decodificación. Un solo aviso de demuxeo al final (`Invalid argument`), típico del último paquete.
+
+Pero **la imagen tiene artefactos, y se ven también en la pantalla de la cámara**. No es un problema de reproductor ni de GPU: el encoder entregó un stream sintácticamente válido con imagen degradada.
+
+Esto coincide con la advertencia del proyecto de la A7 III: el hardware no está hecho para sostener estas combinaciones. Que el stream diga 4:2:2 de 10 bits no significa que el encoder pueda producirlo con calidad.
+

@@ -2,6 +2,9 @@
 
 Habilitar grabación interna **4K 10 bits 4:2:2** en la Sony α7R III (ILCE-7RM3, firmware 3.10), una cámara que nunca lo soportó oficialmente.
 
+> **Estado: prueba de concepto. No recomendado para grabar.** El stream sale con el perfil y la profundidad correctos, pero la imagen se degrada con artefactos. Detalle en [El problema](#el-problema-la-imagen-se-degrada).
+
+
 Diciembre de 2026. Probado en un solo cuerpo físico.
 
 ---
@@ -28,6 +31,23 @@ bit_rate=101530198
 ```
 
 Y a nivel de datos: 1024 valores distintos de luma, rango 0–1023, bits bajos repartidos 24,5 / 25,7 / 25,0 / 24,8 %. No es un 8 bits expandido con relleno.
+
+---
+
+## El problema: la imagen se degrada
+
+**Esto no es apto para producción.** En grabaciones largas la imagen muestra artefactos, y también se ven al reproducir en la propia cámara.
+
+Medición sobre un clip de 60,6 minutos (4K 23.98, 10 bits 4:2:2, ~96 Mbps, 44,4 GB):
+
+- El archivo decodifica **sin un solo error** de stream (`ffmpeg -v error -f null -`, exit 0).
+- Duración completa, 87 228 cuadros, índice correcto. Solo aparece un aviso de demuxeo al final, típico del último paquete.
+- Y sin embargo la imagen está degradada.
+
+Conclusión: el encoder **produce** 4:2:2 de 10 bits, pero no lo hace bien. El perfil y la profundidad son correctos a nivel de sintaxis y el hardware no tiene el ancho de banda para sostener ese formato. Forzar la declaración no crea la capacidad.
+
+Por eso este repositorio documenta un **resultado de ingeniería inversa**, no una mejora recomendada.
+
 
 ---
 
