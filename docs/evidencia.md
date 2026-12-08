@@ -58,6 +58,14 @@ bits bajos          0: 24,48 %   1: 25,72 %   2: 24,97 %   3: 24,82 %
 
 Los dos bits menos significativos no están muertos ni muestran patrón de peine. Es compatible con 10 bits reales en el stream, aunque no demuestra que el ISP entregue 10 bits nativos: para eso hace falta una prueba de banding con escena controlada, que no se hizo.
 
+## Descartado: la tarjeta
+
+La tarjeta fue una **V60** (60 MB/s sostenidos garantizados).
+
+1. La grabación usa ~96–100 Mbps, es decir **12,5 MB/s**. Cinco veces menos de lo que la tarjeta garantiza.
+2. El síntoma no corresponde: una tarjeta lenta corta la grabación o deja el archivo incompleto. Aquí el archivo está entero, con 87 228 cuadros y decodificación sin errores.
+3. **La prueba que lo cierra**: clips de 1080p 120p, con bitrate equivalente, grabados en la misma tarjeta, salieron perfectos. Misma escritura por segundo, mismo lector, mismo cable. Lo único distinto es la carga sobre el encoder.
+
 ## Modos que fallaron
 
 | Modo | Resultado |
