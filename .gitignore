@@ -1,0 +1,24 @@
+# Archivos de firmware y volcados: nunca se publican
+firmware/
+dump/
+*.bin
+*.elf
+*.so
+*.dat
+
+# Medios de prueba
+*.MP4
+*.mp4
+*.MTS
+*.mts
+*.raw
+
+# Entorno
+.venv/
+__pycache__/
+*.pyc
+
+# Proyectos de análisis
+work/
+*.gpr
+*.rep/
