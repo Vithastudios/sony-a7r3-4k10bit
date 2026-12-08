@@ -15,7 +15,7 @@ Diciembre de 2026. Probado en un solo cuerpo físico.
 
 En 1080p el hardware sí lo aguanta, pero 1080p no era el objetivo, así que la línea se cierra.
 
-**Lo que sí quedó funcionando es la eliminación del límite de 29:50**, validada con 60,6 minutos continuos. Ese es el aporte práctico de este trabajo.
+**Lo que sí quedó funcionando es la eliminación del límite de 29:50**, validada con 60,6 minutos continuos. Ese es el aporte práctico de este trabajo: [procedimiento completo](docs/limite-grabacion.md).
 
 Este repositorio se publica como **resultado negativo documentado** y como registro del método: dónde está la tabla, cómo se leyó, cómo se verificó y por qué falla.
 
