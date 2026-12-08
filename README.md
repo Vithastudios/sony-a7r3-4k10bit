@@ -19,6 +19,17 @@ En 1080p el hardware sí lo aguanta, pero 1080p no era el objetivo, así que la 
 
 Este repositorio se publica como **resultado negativo documentado** y como registro del método: dónde está la tabla, cómo se leyó, cómo se verificó y por qué falla.
 
+## Qué quedó sin probar
+
+Ninguna de estas variantes se llegó a grabar. Se listan para que quien retome el tema sepa dónde quedó la frontera y no asuma que ya se descartaron por prueba:
+
+- **4K en 10 bits 4:2:0** (perfil High 10, `6e 33 01 01 04 04`). Es el formato 10 bits estándar de las cámaras actuales y el que menos exige al encoder. Es la variante con más chance.
+- **4K en 8 bits 4:2:2** (perfil High 4:2:2, croma 4:2:2, 8 bits). Duplica el croma sin subir la profundidad.
+- **4K en 10 bits 4:2:2 con bitrate mayor**, subiendo el campo de tasa en `+0x29` de la fila.
+- **1080p en 10 bits**. En 1080p el hardware sí parece aguantar, pero no era el objetivo.
+
+Lo que sí se probó y falló está en [`docs/evidencia.md`](docs/evidencia.md).
+
 ## Qué se logró
 
 | Modo | De fábrica | Con el parche | Veredicto |
